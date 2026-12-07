@@ -30,6 +30,7 @@ export type Database = {
           updated_at: string
           work_type: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -76,6 +77,7 @@ export type Database = {
           subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -117,6 +119,7 @@ export type Database = {
           slug: string
           topic_count: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -157,6 +160,7 @@ export type Database = {
           schema_guidance: string
           visual_assets: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           cta: string
@@ -208,6 +212,7 @@ export type Database = {
           variation: string
           workbook_id: number
         }
+        ComputedFields: never
         Insert: {
           cannibalisation_status?: string
           category: string
@@ -309,6 +314,7 @@ export type Database = {
           utm_term: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_info?: string | null
           attachment_path?: string | null
