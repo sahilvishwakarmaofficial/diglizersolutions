@@ -35,6 +35,8 @@ import { Route as IndustriesSlugRouteImport } from './routes/industries/$slug'
 import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as ResourcesIndexRouteImport } from './routes/resources/index'
 import { Route as ResourcesAiAnimationStylesRouteImport } from './routes/resources/ai-animation-styles'
+import { Route as ResourcesAiPromptCommandLibraryRouteImport } from './routes/resources/ai-prompt-command-library'
+import { Route as ResourcesMetaAdsPromptsRouteImport } from './routes/resources/meta-ads-prompts'
 import { Route as WorkSplatRouteImport } from './routes/work.$'
 import { Route as InsightsCategoryIndexRouteImport } from './routes/insights/$category.index'
 import { Route as InsightsCategorySlugRouteImport } from './routes/insights/$category.$slug'
@@ -171,6 +173,17 @@ const ResourcesAiAnimationStylesRoute =
     path: '/resources/ai-animation-styles',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ResourcesAiPromptCommandLibraryRoute =
+  ResourcesAiPromptCommandLibraryRouteImport.update({
+    id: '/resources/ai-prompt-command-library',
+    path: '/resources/ai-prompt-command-library',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesMetaAdsPromptsRoute = ResourcesMetaAdsPromptsRouteImport.update({
+  id: '/resources/meta-ads-prompts',
+  path: '/resources/meta-ads-prompts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkSplatRoute = WorkSplatRouteImport.update({
   id: '/$',
   path: '/$',
@@ -215,6 +228,8 @@ export interface FileRoutesByFullPath {
   '/index/$': typeof IndexSplatRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/resources/ai-animation-styles': typeof ResourcesAiAnimationStylesRoute
+  '/resources/ai-prompt-command-library': typeof ResourcesAiPromptCommandLibraryRoute
+  '/resources/meta-ads-prompts': typeof ResourcesMetaAdsPromptsRoute
   '/work/$': typeof WorkSplatRoute
   '/capabilities/': typeof CapabilitiesIndexRoute
   '/index/': typeof IndexIndexRoute
@@ -246,6 +261,8 @@ export interface FileRoutesByTo {
   '/index/$': typeof IndexSplatRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/resources/ai-animation-styles': typeof ResourcesAiAnimationStylesRoute
+  '/resources/ai-prompt-command-library': typeof ResourcesAiPromptCommandLibraryRoute
+  '/resources/meta-ads-prompts': typeof ResourcesMetaAdsPromptsRoute
   '/work/$': typeof WorkSplatRoute
   '/capabilities': typeof CapabilitiesIndexRoute
   '/index': typeof IndexIndexRoute
@@ -279,6 +296,8 @@ export interface FileRoutesById {
   '/index/$': typeof IndexSplatRoute
   '/industries/$slug': typeof IndustriesSlugRoute
   '/resources/ai-animation-styles': typeof ResourcesAiAnimationStylesRoute
+  '/resources/ai-prompt-command-library': typeof ResourcesAiPromptCommandLibraryRoute
+  '/resources/meta-ads-prompts': typeof ResourcesMetaAdsPromptsRoute
   '/work/$': typeof WorkSplatRoute
   '/capabilities/': typeof CapabilitiesIndexRoute
   '/index/': typeof IndexIndexRoute
@@ -313,6 +332,8 @@ export interface FileRouteTypes {
     | '/index/$'
     | '/industries/$slug'
     | '/resources/ai-animation-styles'
+    | '/resources/ai-prompt-command-library'
+    | '/resources/meta-ads-prompts'
     | '/work/$'
     | '/capabilities/'
     | '/index/'
@@ -344,6 +365,8 @@ export interface FileRouteTypes {
     | '/index/$'
     | '/industries/$slug'
     | '/resources/ai-animation-styles'
+    | '/resources/ai-prompt-command-library'
+    | '/resources/meta-ads-prompts'
     | '/work/$'
     | '/capabilities'
     | '/index'
@@ -376,6 +399,8 @@ export interface FileRouteTypes {
     | '/index/$'
     | '/industries/$slug'
     | '/resources/ai-animation-styles'
+    | '/resources/ai-prompt-command-library'
+    | '/resources/meta-ads-prompts'
     | '/work/$'
     | '/capabilities/'
     | '/index/'
@@ -408,6 +433,8 @@ export interface RootRouteChildren {
   IndexSplatRoute: typeof IndexSplatRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
   ResourcesAiAnimationStylesRoute: typeof ResourcesAiAnimationStylesRoute
+  ResourcesAiPromptCommandLibraryRoute: typeof ResourcesAiPromptCommandLibraryRoute
+  ResourcesMetaAdsPromptsRoute: typeof ResourcesMetaAdsPromptsRoute
   CapabilitiesIndexRoute: typeof CapabilitiesIndexRoute
   IndexIndexRoute: typeof IndexIndexRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
@@ -599,6 +626,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesAiAnimationStylesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources/ai-prompt-command-library': {
+      id: '/resources/ai-prompt-command-library'
+      path: '/resources/ai-prompt-command-library'
+      fullPath: '/resources/ai-prompt-command-library'
+      preLoaderRoute: typeof ResourcesAiPromptCommandLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/meta-ads-prompts': {
+      id: '/resources/meta-ads-prompts'
+      path: '/resources/meta-ads-prompts'
+      fullPath: '/resources/meta-ads-prompts'
+      preLoaderRoute: typeof ResourcesMetaAdsPromptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/$': {
       id: '/work/$'
       path: '/$'
@@ -688,6 +729,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexSplatRoute: IndexSplatRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,
   ResourcesAiAnimationStylesRoute: ResourcesAiAnimationStylesRoute,
+  ResourcesAiPromptCommandLibraryRoute: ResourcesAiPromptCommandLibraryRoute,
+  ResourcesMetaAdsPromptsRoute: ResourcesMetaAdsPromptsRoute,
   CapabilitiesIndexRoute: CapabilitiesIndexRoute,
   IndexIndexRoute: IndexIndexRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
