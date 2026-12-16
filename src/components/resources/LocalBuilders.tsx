@@ -9,10 +9,11 @@ function BriefBuilder({ title, labels, format }: { title: string; labels: string
   const [fields,setFields]=useState<Record<string,string>>({});
   const [output,setOutput]=useState("");
   const [error,setError]=useState("");
+  const firstLabel = labels[0] ?? "Goal";
   return <div className="rounded-lg border border-border bg-card p-5 md:p-7">
     <h3 className="font-display text-xl font-bold">{title}</h3>
     <p className="mt-2 text-sm text-muted-foreground">Private to this browser session. Nothing is sent to an external service or saved by Diglizer.</p>
-    <form className="mt-6" onSubmit={e=>{e.preventDefault(); if(!fields[labels[0]]?.trim()){setError(`Please complete ${labels[0].toLowerCase()}.`);return;} setError("");setOutput(format(fields));}}>
+    <form className="mt-6" onSubmit={e=>{e.preventDefault(); if(!fields[firstLabel]?.trim()){setError(`Please complete ${firstLabel.toLowerCase()}.`);return;} setError("");setOutput(format(fields));}}>
       <div className="grid gap-4 md:grid-cols-2">{labels.map(label=><label key={label} className="text-sm font-medium">{label}<textarea rows={2} className={inputClass} value={fields[label]||""} onChange={e=>setFields({...fields,[label]:e.target.value})} required={label===labels[0]} /></label>)}</div>
       {error&&<p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}
       <div className="mt-5 flex flex-wrap gap-3"><Button type="submit" className="min-h-11">Generate {title==='Build My Prompt'?'Prompt':'Brief'}</Button><Button type="button" variant="outline" className="min-h-11" onClick={()=>{setFields({});setOutput("");setError("");}}>Clear</Button></div>
