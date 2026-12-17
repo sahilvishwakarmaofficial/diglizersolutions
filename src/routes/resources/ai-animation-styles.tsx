@@ -6,6 +6,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/layout/SiteLayout";
 import { FounderPortrait } from "@/components/FounderPortrait";
 import { CopyButton } from "@/components/resources/CopyButton";
+import { RelatedResources } from "@/components/resources/ResourceLayout";
+import { getResource } from "@/content/resources/registry";
 import { StyleSwatch } from "@/components/resources/StyleSwatch";
 import { siteConfig, absoluteUrl } from "@/config/site";
 import {
@@ -368,6 +370,8 @@ function AiAnimationStyles() {
           </ol>
         </div>
       </section>
+
+      <div className="container-wide py-12"><RelatedResources r={getResource("ai-animation-styles")} /></div>
 
       {/* 10 — Creator */}
       <section id="creator" className="section-y">

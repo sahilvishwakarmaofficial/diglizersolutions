@@ -17,6 +17,7 @@ export function CopyButton({
   const [failed, setFailed] = useState(false);
 
   async function copy() {
+    setCopied(false);
     setFailed(false);
     try {
       await navigator.clipboard.writeText(text);
@@ -28,8 +29,14 @@ export function CopyButton({
       area.style.opacity = "0";
       document.body.appendChild(area);
       area.select();
-      const success = document.execCommand("copy");
-      area.remove();
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch {
+        success = false;
+      } finally {
+        area.remove();
+      }
       if (!success) {
         setFailed(true);
         return;
@@ -51,10 +58,18 @@ export function CopyButton({
       onClick={copy}
       className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 ${toneClass} ${className}`}
     >
-      {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+      {copied ? (
+        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+      ) : (
+        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+      )}
       <span>{failed ? "Select text to copy" : copied ? "Copied" : label}</span>
       <span className="sr-only" aria-live="polite">
-        {failed ? "Copy failed. Please select and copy the text manually." : copied ? "Prompt copied to clipboard" : ""}
+        {failed
+          ? "Copy failed. Please select and copy the text manually."
+          : copied
+            ? "Prompt copied to clipboard"
+            : ""}
       </span>
     </Button>
   );

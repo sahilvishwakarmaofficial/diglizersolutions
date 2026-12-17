@@ -252,9 +252,9 @@ function InsightsHub() {
           <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <p className="eyebrow text-primary">Free creative playbook</p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Looking for something hands-on? Try the copy-ready prompt playbook{" "}
-              <Link to="/resources/ai-animation-styles" className="font-semibold text-foreground underline underline-offset-4 hover:text-primary">
-                10 AI Animation Styles for Scroll-Stopping Videos
+              Looking for something hands-on? Explore free prompts, frameworks and guides in{" "}
+              <Link to="/resources" className="font-semibold text-foreground underline underline-offset-4 hover:text-primary">
+                the Diglizer Resources library
               </Link>
             </p>
           </div>

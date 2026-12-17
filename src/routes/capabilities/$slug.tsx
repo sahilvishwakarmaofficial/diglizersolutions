@@ -177,21 +177,19 @@ function CapabilityPage() {
       </section>
 
       <RelatedInsights slug={capability.slug} />
-      {capability.slug === "video-content" && (
       <section className="section-y-compact">
-        <div className="container-wide">
-          <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-            <p className="eyebrow text-primary">Free creative playbook</p>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Experimenting with AI-assisted motion? Start with our free playbook{" "}
-              <Link to="/resources/ai-animation-styles" className="font-semibold text-foreground underline underline-offset-4 hover:text-primary">
-                10 AI Animation Styles for Scroll-Stopping Videos
-              </Link>
-            </p>
-          </div>
-        </div>
+        <div className="container-wide"><div className="rounded-2xl border border-border bg-card p-6 md:p-8">
+          <p className="eyebrow text-primary">Practical resources</p>
+          <p className="mt-3 text-sm text-muted-foreground">Explore free guidance connected to this service.</p>
+          <ul className="mt-4 space-y-3 text-sm font-semibold text-primary">
+            {capability.slug === "performance-marketing" && <li><Link to="/resources/meta-ads-prompts" className="underline underline-offset-4">40 Meta Ads Prompts and Audit Framework</Link></li>}
+            {["social-media", "websites-technology"].includes(capability.slug) && <li><Link to="/resources/ai-prompt-command-library" className="underline underline-offset-4">AI Prompt Command Library for Creators and Businesses</Link></li>}
+            {["video-content", "social-media", "websites-technology"].includes(capability.slug) && <><li><Link to="/resources/motion-graphics-with-ai-code" className="underline underline-offset-4">Motion Graphics with AI Coding</Link></li><li><Link to="/resources/ai-video-editor-workflow" className="underline underline-offset-4">Build an AI-Assisted Video Editing Workflow</Link></li></>}
+            {capability.slug === "video-content" && <li><Link to="/resources/ai-animation-styles" className="underline underline-offset-4">10 AI Animation Styles for Scroll-Stopping Videos</Link></li>}
+            <li><Link to="/resources" className="underline underline-offset-4">Browse all practical Resources</Link></li>
+          </ul>
+        </div></div>
       </section>
-      )}
 
       <FinalCta />
     </>

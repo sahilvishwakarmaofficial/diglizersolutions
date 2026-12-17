@@ -87,7 +87,11 @@ export const resourceRegistry: ResourceMeta[] = [
     cover: "/media/resources/ai-animation-styles-cover.webp",
     coverAlt: "Abstract purple and pink cover for the AI animation styles playbook",
     ogImage: "/media/resources/ai-animation-styles-og.jpg",
-    related: ["motion-graphics-with-ai-code", "ai-video-editor-workflow", "ai-prompt-command-library"],
+    related: [
+      "motion-graphics-with-ai-code",
+      "ai-video-editor-workflow",
+      "ai-prompt-command-library",
+    ],
     services: [S.video, S.brand, S.social, S.perf],
   },
   {

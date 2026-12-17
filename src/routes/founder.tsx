@@ -178,9 +178,9 @@ function Founder() {
           <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
             <p className="eyebrow text-primary">Free creative playbook</p>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Sahil's latest creative resource:{" "}
-              <Link to="/resources/ai-animation-styles" className="font-semibold text-foreground underline underline-offset-4 hover:text-primary">
-                10 AI Animation Styles for Scroll-Stopping Videos
+              Explore Sahil's practical resources:{" "}
+              <Link to="/resources" className="font-semibold text-foreground underline underline-offset-4 hover:text-primary">
+                Digital marketing, AI prompts and creative workflows
               </Link>
             </p>
           </div>

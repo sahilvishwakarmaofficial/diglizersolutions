@@ -6,11 +6,7 @@ import { seo } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/layout/SiteLayout";
 import { FounderPortrait } from "@/components/FounderPortrait";
 import { siteConfig, absoluteUrl } from "@/config/site";
-import {
-  formatDate,
-  getResource,
-  type ResourceMeta,
-} from "@/content/resources/registry";
+import { formatDate, getResource, type ResourceMeta } from "@/content/resources/registry";
 
 export interface SourceLink {
   label: string;
@@ -72,7 +68,11 @@ export function articleSchema(r: ResourceMeta, type: "Article" | "TechArticle" =
   };
 }
 
-export function itemListSchema(name: string, path: string, items: { name: string; anchor: string }[]) {
+export function itemListSchema(
+  name: string,
+  path: string,
+  items: { name: string; anchor: string }[],
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -116,7 +116,9 @@ export function ResourceHero({
             <Link to="/founder" className="font-semibold underline underline-offset-4">
               {siteConfig.founder.name}
             </Link>
-            <span className="block text-ink-muted">Founder &amp; Creative Director, Diglizer Solution</span>
+            <span className="block text-ink-muted">
+              Founder &amp; Creative Director, Diglizer Solution
+            </span>
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-muted">
             <li>
@@ -139,7 +141,7 @@ export function ResourceHero({
                   href={a.href}
                   className={
                     i === 0
-                      ? "inline-flex min-h-11 items-center rounded-full bg-gradient-brand px-6 py-3 text-sm font-semibold text-white"
+                      ? "inline-flex min-h-11 items-center rounded-full bg-gradient-brand px-6 py-3 text-sm font-semibold text-primary-foreground"
                       : "inline-flex min-h-11 items-center rounded-full border border-ink-border px-6 py-3 text-sm font-semibold hover:bg-ink-elevated"
                   }
                 >
@@ -171,7 +173,7 @@ export function ResourceToc({ items }: { items: { id: string; label: string }[] 
         <li key={it.id}>
           <a
             href={`#${it.id}`}
-            className="flex min-h-9 items-start gap-2 rounded-lg px-2 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="flex min-h-11 items-start gap-2 rounded-lg px-2 py-2.5 text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
             {it.label}
@@ -185,13 +187,19 @@ export function ResourceToc({ items }: { items: { id: string; label: string }[] 
       <details className="group rounded-2xl border border-border bg-card lg:hidden">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
           On this page
-          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+          <ChevronDown
+            className="h-4 w-4 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          />
         </summary>
         <nav aria-label="On this page" className="border-t border-border p-2">
           {list}
         </nav>
       </details>
-      <nav aria-label="On this page" className="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-auto lg:block">
+      <nav
+        aria-label="On this page"
+        className="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-auto lg:block"
+      >
         <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           On this page
         </p>
@@ -201,7 +209,13 @@ export function ResourceToc({ items }: { items: { id: string; label: string }[] 
   );
 }
 
-export function ResourceBody({ toc, children }: { toc: { id: string; label: string }[]; children: ReactNode }) {
+export function ResourceBody({
+  toc,
+  children,
+}: {
+  toc: { id: string; label: string }[];
+  children: ReactNode;
+}) {
   return (
     <div className="container-wide grid gap-10 py-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:py-16">
       <aside>
@@ -212,7 +226,17 @@ export function ResourceBody({ toc, children }: { toc: { id: string; label: stri
   );
 }
 
-export function Section({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children?: ReactNode }) {
+export function Section({
+  id,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  title: string;
+  intro?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <section id={id} className="scroll-mt-28">
       <h2 className="display-3 max-w-3xl">{title}</h2>
@@ -222,7 +246,15 @@ export function Section({ id, title, intro, children }: { id: string; title: str
   );
 }
 
-export function Callout({ tone = "info", title, children }: { tone?: "info" | "warn"; title: string; children: ReactNode }) {
+export function Callout({
+  tone = "info",
+  title,
+  children,
+}: {
+  tone?: "info" | "warn";
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <div
       role="note"
@@ -239,7 +271,13 @@ export function Callout({ tone = "info", title, children }: { tone?: "info" | "w
   );
 }
 
-export function ResourceCard({ r, headingLevel = "h3" }: { r: ResourceMeta; headingLevel?: "h2" | "h3" }) {
+export function ResourceCard({
+  r,
+  headingLevel = "h3",
+}: {
+  r: ResourceMeta;
+  headingLevel?: "h2" | "h3";
+}) {
   const H = headingLevel;
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors focus-within:ring-2 focus-within:ring-primary hover:border-primary">
@@ -254,8 +292,12 @@ export function ResourceCard({ r, headingLevel = "h3" }: { r: ResourceMeta; head
       />
       <div className="flex flex-1 flex-col p-6">
         <p className="flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-primary">{r.categories[0]}</span>
-          <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">{r.resourceType}</span>
+          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-primary">
+            {r.categories[0]}
+          </span>
+          <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">
+            {r.resourceType}
+          </span>
         </p>
         <H className="mt-4 font-display text-xl font-bold leading-snug">
           <Link to={r.path} className="after:absolute after:inset-0 focus-visible:outline-none">
@@ -264,7 +306,8 @@ export function ResourceCard({ r, headingLevel = "h3" }: { r: ResourceMeta; head
         </H>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{r.summary}</p>
         <p className="mt-5 text-xs text-muted-foreground">
-          By {siteConfig.founder.name} · Updated <time dateTime={r.updatedAt}>{formatDate(r.updatedAt)}</time>
+          By {siteConfig.founder.name} · Updated{" "}
+          <time dateTime={r.updatedAt}>{formatDate(r.updatedAt)}</time>
           <br />
           {r.readingMinutes} min read · {r.difficulty}
         </p>
@@ -290,7 +333,13 @@ export function RelatedResources({ r }: { r: ResourceMeta }) {
   );
 }
 
-export function SourcesList({ sources, acknowledgement }: { sources: SourceLink[]; acknowledgement?: string }) {
+export function SourcesList({
+  sources,
+  acknowledgement,
+}: {
+  sources: SourceLink[];
+  acknowledgement?: string;
+}) {
   return (
     <Section id="sources" title="Sources and tool references">
       <ul className="space-y-3 text-sm">
@@ -311,9 +360,9 @@ export function SourcesList({ sources, acknowledgement }: { sources: SourceLink[
       </ul>
       {acknowledgement && <p className="mt-6 text-xs text-muted-foreground">{acknowledgement}</p>}
       <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-        Educational disclaimer: this resource is general guidance, not professional, legal or financial
-        advice. Tools, platform policies and features change; check official documentation before acting.
-        Diglizer Solution is not affiliated with the tools or platforms mentioned.
+        Educational disclaimer: this resource is general guidance, not professional, legal or
+        financial advice. Tools, platform policies and features change; check official documentation
+        before acting. Diglizer Solution is not affiliated with the tools or platforms mentioned.
       </p>
     </Section>
   );
@@ -327,19 +376,25 @@ export function AuthorBlock() {
         <div>
           <h2 className="display-3">Created by Sahil Vishwakarma</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Sahil Vishwakarma is the Founder and Creative Director of Diglizer Solution. He works across
-            digital marketing, graphic design, video editing, social media, websites, photography,
-            performance advertising and brand communication.
+            Sahil Vishwakarma is the Founder and Creative Director of Diglizer Solution. He works
+            across digital marketing, graphic design, video editing, social media, websites,
+            photography, performance advertising and brand communication.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            These resources organise complex creative and marketing workflows into practical systems that
-            creators, marketers and business owners can understand and adapt.
+            These resources organise complex creative and marketing workflows into practical systems
+            that creators, marketers and business owners can understand and adapt.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/founder" className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-semibold hover:bg-muted">
+            <Link
+              to="/founder"
+              className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-semibold hover:bg-muted"
+            >
               Meet Sahil
             </Link>
-            <Link to="/gallery" className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-semibold hover:bg-muted">
+            <Link
+              to="/gallery"
+              className="inline-flex min-h-11 items-center rounded-full border border-border px-5 text-sm font-semibold hover:bg-muted"
+            >
               Explore the Gallery
             </Link>
             <a
@@ -364,20 +419,28 @@ export function ServicesCta({ r }: { r: ResourceMeta }) {
         <div>
           <h2 className="display-2 max-w-3xl">Need execution—not just the resource?</h2>
           <p className="mt-6 max-w-2xl text-ink-muted">
-            Diglizer Solution connects strategy, creative, technology and growth to help businesses turn
-            ideas into usable content, campaigns and digital experiences.
+            Diglizer Solution connects strategy, creative, technology and growth to help businesses
+            turn ideas into usable content, campaigns and digital experiences.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/start-a-project" className="inline-flex min-h-11 items-center rounded-full bg-gradient-brand px-6 text-sm font-semibold text-white">
+            <Link
+              to="/start-a-project"
+              className="inline-flex min-h-11 items-center rounded-full bg-gradient-brand px-6 text-sm font-semibold text-primary-foreground"
+            >
               Discuss Your Project
             </Link>
-            <Link to="/resources" className="inline-flex min-h-11 items-center rounded-full border border-ink-border px-6 text-sm font-semibold hover:bg-ink-elevated">
+            <Link
+              to="/resources"
+              className="inline-flex min-h-11 items-center rounded-full border border-ink-border px-6 text-sm font-semibold hover:bg-ink-elevated"
+            >
               Browse all Resources
             </Link>
           </div>
         </div>
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">Relevant services</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
+            Relevant services
+          </h3>
           <ul className="mt-4 divide-y divide-ink-border border-y border-ink-border">
             {r.services.map((s) => (
               <li key={s.slug}>
@@ -401,7 +464,10 @@ export function Tags({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
       {items.map((t) => (
-        <li key={t} className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
+        <li
+          key={t}
+          className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground"
+        >
           {t}
         </li>
       ))}
@@ -410,4 +476,4 @@ export function Tags({ items }: { items: string[] }) {
 }
 
 export const inputClass =
-  "mt-1 block w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+  "mt-1 block min-h-11 w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";

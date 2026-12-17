@@ -24,6 +24,7 @@ export const industryNav = industries.map((i) => ({
 }));
 
 export const insightsNav = [
+  { label: "Resources", to: "/resources", description: "Practical prompts, marketing frameworks and video guides by Sahil Vishwakarma." },
   {
     label: "All Insights",
     to: "/insights",

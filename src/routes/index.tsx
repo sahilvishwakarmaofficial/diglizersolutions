@@ -416,6 +416,7 @@ function Home() {
       <Process />
       <FounderPreview />
       <PricingSection />
+      <section className="section-y-compact"><div className="container-wide"><p className="eyebrow text-primary">Practical resources</p><h2 className="mt-3 font-display text-2xl font-bold">Plan better creative and digital work.</h2><p className="mt-3 max-w-2xl text-muted-foreground">Explore free marketing prompts, AI frameworks and video workflows by Sahil Vishwakarma.</p><Link to="/resources" className="mt-5 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">Explore the Resources library</Link></div></section>
       <HomeCta />
     </>
   );
